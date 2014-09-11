@@ -2,6 +2,10 @@
 **Entries in _Reverse_ order - most recent first**
 ####Sep 11, 2014 - Lou N
 
+Had trouble starting up the server and tried several things to fix bundler errors suggesting a conflict between the debugger and the ruby version we're using. No idea why I suddenly had this problem, but installing a missing library package to the system fixed it was able to bundle install successfully:
+
+`sudo apt-get install libsasl2-dev`
+
 [Commit 35ff57b](https://github.com/AdlerFarHorizons/FarHorizonsApp/commit/35ff57b53ec0e070991201c2a4de66fd50691ed1) incorporates an example of GET'ing data from the server using one of the jQuery shorthand methods for Ajax calls. All ground tracks are pulled in and the coordinates of the last point of the first track is extracted and displayed in text on the page by directly addressing HTML elements through jQuery. The full downloaded object is logged to the javascript console.
 
 I prefer coffeescript to javascript and didn't update the javascript version (track.js.bak) file this time. It's easy though, with the converter at js2coffee.org. Just paste the coffeescript code snippet into the right hand window and you get the js (but without my illuminating comments) which you can add to the js file version if that's what you want to work with.
