@@ -1,5 +1,16 @@
 ### Status logged after each work session
 **Entries in _Reverse_ order - most recent first**
+####Sep 11, 2014 - Lou N
+
+[Commit 35ff57b](https://github.com/AdlerFarHorizons/FarHorizonsApp/commit/35ff57b53ec0e070991201c2a4de66fd50691ed1) incorporates an example of GET'ing data from the server using one of the jQuery shorthand methods for Ajax calls. All ground tracks are pulled in and the coordinates of the last point of the first track is extracted and displayed in text on the page by directly addressing HTML elements through jQuery. The full downloaded object is logged to the javascript console.
+
+I prefer coffeescript to javascript and didn't update the javascript version (track.js.bak) file this time. It's easy though, with the converter at js2coffee.org. Just paste the coffeescript code snippet into the right hand window and you get the js (but without my illuminating comments) which you can add to the js file version if that's what you want to work with.
+
+A good reference for jQuery methods is the jQuery API documentation itself. Here's the page listing jQuery.getJSON() and the other shorthand methods:
+
+[http://api.jquery.com/category/ajax/shorthand-methods/](http://api.jquery.com/category/ajax/shorthand-methods/)
+
+One strange thing is happening though: The track.js is apparently being loaded twice as evidenced by duplicate console entries. I tried a few things but couldn't get the page to load once without leaving the OpenLayers display blank. I suspect it has something to do with OpenLayers javascript directly writing to the div rather than through jQuery or the rails helper functions. No worries for now. 
 
 ####Sept 5, 2014 - Lou N
 
