@@ -2,7 +2,7 @@
 **Entries in _Reverse_ order - most recent first**
 ####Sep 11, 2014 - Lou N
 
-Had trouble starting up the server and tried several things to fix bundler errors suggesting a conflict between the debugger and the ruby version we're using. No idea why I suddenly had this problem, but installing a missing library package to the system fixed it was able to bundle install successfully:
+Had trouble starting up the server and tried several things to fix bundler errors suggesting a conflict between the debugger and the ruby version we're using. No idea why I suddenly had this problem, but in the end, installing a missing library package to the system fixed it and was able to bundle install successfully:
 
 `sudo apt-get install libsasl2-dev`
 
