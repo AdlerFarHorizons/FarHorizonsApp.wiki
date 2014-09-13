@@ -1,5 +1,32 @@
 ### Status logged after each work session
 **Entries in _Reverse_ order - most recent first**
+
+####September 12, 2014 - Kit N
+commit be313ddfa4b96f251b10cf5e670604810777255d
+Tracking functions should now be accessed through localhost:3000/tracking_home (page inside rails view) instead of localhost:3000/tracking (inside public dir)
+
+(controller tracking_home added)
+
+SORTING THE FILES:
+"In previous versions of Rails, all assets were located in subdirectories of public such as images, javascripts and stylesheets. With the asset pipeline, the preferred location for these assets is now the app/assets directory. Files in this directory are served by the Sprockets middleware." -rubyonrails.org
+I tried to leave the stuff in /public/, and access stuff with the path pointing there. Rails doesn't like it, and spits pages of error at me. The following solves the main parts of the "moving stuff around and sorting files" process. 
+
+
+(works, but ugly) consolidated styles.css, cb_style3.css, and tabs_style2.css into one file (file start/end commented) at /app/assets/stylesheets/tracking_home.css.scss  
+
+(works) highcharts.js, testChart.js, Jquery.js and jquery.cookies.2.2.0 moved over to /vendor/assets/javascript
+these are then called through app/assets/javascript/tracking_home.js.coffeescript 
+
+(works...?) ajax.js returns "vendor/assets/javascripts/ajax.js has a invalid UTF-8 byte sequence" error. Is something wrong with the file? Downloaded a new ajax (file says V2.5) and pasted in /vendor/assets/javascript
+
+(works, but ugly) trackerFunctions2 and chatbox2 placed in /app/assets, which loads with EVERY page. Rails is supposed to load /vendor/assets/*, /lib/assets/*, and /app/assets/*, only when I //= require <filename>, but it lied (?) and only (on require) loads stuff in /vendor/assets/*, and (automatcally) loads all /app/assets stuff.
+
+Notes:
+OL3: The package looks strange. There is no ol3.js to put into the rails app. Included are folders like css/, config/, bin/. Also, there is a very un-helpful readme file, and build.py? Don't quite understand how this works yet. Did not copy this over onto the app, ol2 stuff is still unmodified in app.
+
+It seems like stuff like .kml files still need to be in the /public/ file. There doesn't seem to be a good place to put those. It is accessible from within the .html.erb file by giving the localhost:3000 path.
+
+Only the files directly included in the the head of the /public/tracking/index.html file was moved. There are still one or two files that are required (by something somewhere that has functions that I don't quite know of) that aren't moved. The chorme console just says those files aren't found, but I couldn't find what calls for those files. 
 ####Sep 11, 2014 - Lou N
 
 Had trouble starting up the server and tried several things to fix bundler errors suggesting a conflict between the debugger and the ruby version we're using. No idea why I suddenly had this problem, but in the end, installing a missing library package to the system fixed it and was able to bundle install successfully:
