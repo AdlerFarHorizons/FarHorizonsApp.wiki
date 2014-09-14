@@ -3,7 +3,7 @@
 
 
 ####September 15, 2014 - Kit N
-###OL3 installation solved!
+#####OL3 installation solved!
 First, CLONE THE OL3 REPO with the git files, it complains if you just download it.
 following requirements.txt, do the following:
 sudo pip install pystache
