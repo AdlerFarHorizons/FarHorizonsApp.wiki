@@ -2,7 +2,7 @@
 **Entries in _Reverse_ order - most recent first**
 
 
-####September 15, 2014 - Kit N
+####September 14, 2014 - Kit N
 #####OL3 installation solved!
 First, CLONE THE OL3 REPO with the git files, it complains if you just download it.
 following requirements.txt, do the following:
