@@ -1,6 +1,35 @@
 ### Status logged after each work session
 **Entries in _Reverse_ order - most recent first**
 
+
+####September 15, 2014 - Kit N
+###OL3 installation solved!
+First, CLONE THE OL3 REPO with the git files, it complains if you just download it.
+following requirements.txt, do the following:
+sudo pip install pystache
+go to http://closure-linter.googlecode.com/files/closure_linter-latest.tar.gz && unzip and cd into it
+sudo ./setup.py install
+
+Out of instructions, time to Google.
+python build.py (fails)
+https://groups.google.com/forum/#!topic/ol3-dev/wAHf6zmU9O8
+npm install
+python build.py (succeeds)
+In the previously empty build folder, there is now info.json, ol.css, ol.js, and ol-debug.js
+./build.py test && ./build.py serve
+localhost:3000/test shows a bunch of tests passed. So it works.
+
+Now for the real test.
+Copy the ol.js and ol.css into apache2 directiory, start up server.
+copy and pasted the example code on openlayers website into index.html, changing the paths from "http://...ol.js" and "http://...ol.css" to my local copy of ol.js and ol.css
+opened localhost:80 in chrome, map shows up.
+checked it against the example with the linked olj.s and ol.css, they're identical.
+
+
+Now, if the example accesses ol.js and .css at http://openlayers.org/en/v3.0.0/build/ol.js (and .css), why didn't I just copy if off that link? Wow, what a waste of time.
+
+I wonder how broken things will get once I replace the old ol.js with the new one...
+
 ####September 12, 2014 - Kit N
 commit be313ddfa4b96f251b10cf5e670604810777255d
 Tracking functions should now be accessed through localhost:3000/tracking_home (page inside rails view) instead of localhost:3000/tracking (inside public dir)
