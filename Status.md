@@ -5,21 +5,21 @@
 ####September 14, 2014 - Kit N
 #####OL3 installation solved!
 First, CLONE THE OL3 REPO with the git files, it complains if you just download it.
-following requirements.txt, do the following:
-sudo pip install pystache
-go to http://closure-linter.googlecode.com/files/closure_linter-latest.tar.gz && unzip and cd into it
-sudo ./setup.py install
+following requirements.txt, do the following:<br/>
+* sudo pip install pystache <br/>
+* go to http://closure-linter.googlecode.com/files/closure_linter-latest.tar.gz && unzip and cd into it<br/>
+* sudo ./setup.py install<br/>
 
-Out of instructions, time to Google.
-python build.py (fails)
-https://groups.google.com/forum/#!topic/ol3-dev/wAHf6zmU9O8
-npm install
-python build.py (succeeds)
-In the previously empty build folder, there is now info.json, ol.css, ol.js, and ol-debug.js
-./build.py test && ./build.py serve
-localhost:3000/test shows a bunch of tests passed. So it works.
+Out of instructions, time to Google.<br/>
+* python build.py (fails)
+* https://groups.google.com/forum/#!topic/ol3-dev/wAHf6zmU9O8
+* npm install
+* python build.py (succeeds)
+* In the previously empty build folder, there is now info.json, ol.css, ol.js, and ol-debug.js
+ ./build.py test && ./build.py serve
+* localhost:3000/test shows a bunch of tests passed. So it works.
 
-Now for the real test.
+Now for the real test. <br/>
 Copy the ol.js and ol.css into apache2 directiory, start up server.
 copy and pasted the example code on openlayers website into index.html, changing the paths from "http://...ol.js" and "http://...ol.css" to my local copy of ol.js and ol.css
 opened localhost:80 in chrome, map shows up.
