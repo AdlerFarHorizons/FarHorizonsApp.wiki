@@ -1,6 +1,27 @@
 ### Status logged after each work session
 **Entries in _Reverse_ order - most recent first**
 
+####September 17, 2014 - Kit N
+New index.html.erb made, ol3-compatible. The ol2 index.html.erb gets moved to oldindex.html.erb
+Moved ol3.js and ol3.css to proper locations, made sure it gets downloaded on load.
+Added ZoomSlider (layer switching function gone? Moved? It's somewhere, just need to find it in API docs.)
+
+Figuring out what to do before implementing it.
+There's no good tutorial for ol3, most working examples online are in ol2.
+geoJSON seems to be similar to KML, except it can store multi-point+line segment arrays and plot it all at once. Problem is that you're loading the entire file over and over again.
+The point by point approach:
+There must be better ways to do this, this is just ugly coding. But here's what will happen.
+Initial load:
+Grab the existing points/ground tracks.
+All of the tracks are made of points and line segments between points.
+create n point features for each point, and create n-1 line features
+Draw all current points/line segments.
+
+Update:
+Grab new point.
+Make two new ol features: Line and point
+draw those.
+update again after some time interval.
 
 ####September 14, 2014 - Kit N
 #####OL3 installation solved!
