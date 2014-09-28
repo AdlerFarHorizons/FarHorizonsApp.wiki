@@ -1,5 +1,14 @@
 ### Status logged after each work session
 **Entries in _Reverse_ order - most recent first**
+####Sept 24, 2014 - Lou N
+Took quick look at Kit's commits to "develop" branch and it looks like it might have been too ambitious and at the least, some re-organization is needed. Also conversion to OL3 may not be a good idea at this time since there's so little out there on it as Kit has pointed out. So...
+
+Re-organized the branches:
+* Renamed Kit's "develop" branch state to "temp" as an experimental branch for OL3 conversion
+* Reverted "develop" back to before Kit's commits.
+* Created "kit" and "lou" working branches as copies of reverted "develop" branch.
+
+Need to look more closely at Kit's latest commits and see what specifically needs to change and figure out what exactly was done.
 
 ####September 17, 2014 - Kit N
 New index.html.erb made, ol3-compatible. The ol2 index.html.erb gets moved to oldindex.html.erb<br/>
