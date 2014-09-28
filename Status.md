@@ -1,7 +1,15 @@
 ### Status logged after each work session
 **Entries in _Reverse_ order - most recent first**
+####Sept 28, 2014
+
+Spoke too soon on last update. Found out Kit's work on starting an OpenLayers3 tracking page was actually quite a good start. Re-organized some files for "the Rails Way" and for clarity and started to look at Kit's tracking_home/index.html.erb file. Have some ideas on where to go with it. BTW, OpenLayers apparently filled out their website on OL3. Lots of examples that weren't there a while ago. Anyway, here's the re-org summary:
+
+1. Cherry picked Kit's OL3 commits from 'temp' into 'lou' to see what re-organization of files and requires is actually necessary. Definitely on the right track, but a few changes were necessary. See [f5d698a](f5d698a0e8264620c5677b5cceb7482a282d3eeb), [901bbfa](901bbfadaab8f1f9cbdb72af9fb57226eadbb658), [d473a8](d473a809794a3e45d9fe4d7e1e0f70efc0bd2bdf), [04cc7da](04cc7da5739c101a08b2efc01d0de3b615b81721).
+2. [3fa38e5](3fa38e5261ad6459f0b4022f65d287fb1a19fe6d) shows where images should be stored and how to address them. Actually, we should organize the images folder into subdirectories, but that can be done later.
+3. [c78cb69](c78cb698500a8249330f44e43201f8e4452568c7) shows how javascript files can be organized into subdirectories of app/assets/javascripts. I put all the tracker_home page-related js into it's own subdirectory. Rails doesn't care, so no code change was necessary.
+
 ####Sept 24, 2014 - Lou N
-Took quick look at Kit's commits to "develop" branch and it looks like it might have been too ambitious and at the least, some re-organization is needed. Also conversion to OL3 may not be a good idea at this time since there's so little out there on it as Kit has pointed out. So...
+Finally took quick look at Kit's commits to "develop" branch and it looks like it might have been too ambitious and at the least, some re-organization is needed. Also conversion to OL3 may not be a good idea at this time since there's so little out there on it as Kit has pointed out. So...
 
 Re-organized the branches:
 * Renamed Kit's "develop" branch state to "temp" as an experimental branch for OL3 conversion
@@ -9,6 +17,11 @@ Re-organized the branches:
 * Created "kit" and "lou" working branches as copies of reverted "develop" branch.
 
 Need to look more closely at Kit's latest commits and see what specifically needs to change and figure out what exactly was done.
+
+####September 23, 2014 - Lou N
+Figured out a couple of important things on the OL2 example page:
+* How to add points **in place** to the vector layer track feature after it's been added to the layer.
+* How to **update the vector layer only (without refreshing the whole page).**
 
 ####September 17, 2014 - Kit N
 New index.html.erb made, ol3-compatible. The ol2 index.html.erb gets moved to oldindex.html.erb<br/>
