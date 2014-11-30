@@ -1,5 +1,22 @@
 ### Status logged after each work session
 **Entries in _Reverse_ order - most recent first**
+####Nov 29,2014 - Kit N
+
+Went through the track_example coffeescript file line by line, checking if things are "translated". Got to around line 125, where I hit some bigger issues.
+
+First (line 30+): styles on the ol3 documentation is not actually documented yet. There is a link "redirect loop" type of thing, where the ol.styles.Styles's methods doesn't actually have an entry yet. There was an example somewhere else on the ol3 website with the styles syntax for color and width. That's it, nothing else about style. So, I defined the styles, and just put in color and width. The line thickness/stroke style is still missing.
+
+Second:
+The JS console actually was helpful this time, although it spits out errors about the "highcharts.js"undefined function or something, it did help pinpoint bad functions as I was trying different combinations of guesses at ol's function implementations and names. However, the geom.lineString, geom.Point and related have a list of args that it takes to create that list. But, getting it to display is a whole another issue. JS doesn't throw any exceptions, so I just must not be calling something correctly for the geometry to show. There are other helpful posts on stackexchange.com that gives a few examples. Without changing the order of the code too much, I wasn't able to implement much of them. Maybe I'll take a look at this next time.
+
+Third:
+UI icon/buttons.
+ZoomSlider works! I still can't find the function to get the switching layers button yet. It's probably in the API docs somewhere, but after half an hour of searching for it, I think I'm going to leave it for next time also. Maybe I'll just chance upon it in the future. 
+
+People (others on the internet) seem to be having some successes with ol3, because example snippets are beginning to pop up from other people. 
+
+On the update loop: requestAnimationFrame errors popped up in the js console. decided to google it, and it seems to just be able to loop over things again and again based on how fast your computer processes each loop. I don't know if this app needs that much updating, but it can be considered.
+
 ####Sept 28, 2014
 
 Spoke too soon on last update. Found out Kit's work on starting an OpenLayers3 tracking page was actually quite a good start. Re-organized some files for "the Rails Way" and for clarity and started to look at Kit's tracking_home/index.html.erb file. Have some ideas on where to go with it. BTW, OpenLayers apparently filled out their website on OL3. Lots of examples that weren't there a while ago. Anyway, here's the re-org summary:
