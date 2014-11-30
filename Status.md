@@ -17,6 +17,8 @@ People (others on the internet) seem to be having some successes with ol3, becau
 
 On the update loop: requestAnimationFrame errors popped up in the js console. decided to google it, and it seems to just be able to loop over things again and again based on how fast your computer processes each loop. I don't know if this app needs that much updating, but it can be considered.
 
+Pushed a commit to "temp" branch.
+
 ####Sept 28, 2014
 
 Spoke too soon on last update. Found out Kit's work on starting an OpenLayers3 tracking page was actually quite a good start. Re-organized some files for "the Rails Way" and for clarity and started to look at Kit's tracking_home/index.html.erb file. Have some ideas on where to go with it. BTW, OpenLayers apparently filled out their website on OL3. Lots of examples that weren't there a while ago. Anyway, here's the re-org summary:
