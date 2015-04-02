@@ -1,5 +1,21 @@
 ### Status logged after each work session
 **Entries in _Reverse_ order - most recent first**
+####Apr 1, 2015 - Lou N
+
+Finally have a working bare-bones tracking page (/tracker) based on OpenLayers 2 with hardware drivers that generate simulated GPS and APRS receiver output just as the actual hardware will. The drivers deliver data through an API and the browser retrieves only new data and updates the vector overlay layers with a setInterval() callback. This should illustrate how to interact with the server.
+
+First priority is to document this to help others get it up and running to develop features, alternate pages, etc.
+
+Still need lots of basic features, including, but not limited to:
+* Prediction track served from db rather than a local file.
+* Pop-ups on track points.
+* Feature chooser (OL-provided layer chooser not adequate)
+* More map tiles in the local cache and an executable to update them.
+* Balloon/vehicle info box
+* Charts
+* db-based chat feature.
+* Push-based updates instead of browser-based polling using open-source slanger push server.
+
 ####Nov 29,2014 - Kit N
 
 Went through the track_example coffeescript file line by line, checking if things are "translated". Got to around line 125, where I hit some bigger issues.
