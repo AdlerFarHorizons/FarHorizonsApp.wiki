@@ -113,4 +113,18 @@ http://www.gpsbabel.org/htmldoc-development/Source.html
 
     sudo apt-get install libqt4-core libqt4-dev libusb-dev
     ./configure && make
-    sudo cp" gpsbabel /usr/local/bin/
+    sudo cp gpsbabel /usr/local/bin/
+
+This will make gpsbabel available from the command line, but the usb: option for the Garmin GPS18X USB requires it to be run as root if the usb kernel module is enabled. This can be fixed per:
+
+http://sourceforge.net/p/qlandkartegt/mailman/qlandkartegt-users/thread/20120501195315.6be61fc8@max/
+
+(the Herbert Kaminski response)
+
+Create the file: /etc/udev/rules.d/51-garmin.rules and add the single line:
+
+    SUBSYSTEM=="usb", ATTR{idVendor}=="091e", ATTR{idProduct}=="0003", MODE="0660", GROUP="plugdev"
+
+You also need to blacklist the kernel usb driver by adding the file /etc/modprobe.d/garmin-blacklist.conf with the single line
+
+    blacklist garmin_gps
