@@ -128,3 +128,9 @@ Create the file: /etc/udev/rules.d/51-garmin.rules and add the single line:
 You also need to blacklist the kernel usb driver by adding the file /etc/modprobe.d/garmin-blacklist.conf with the single line
 
     blacklist garmin_gps
+
+You could probably restart things from the command line, but just re-boot and then you should be able to run the command:
+
+    gpsbabel -T -i garmin,get_posn -f usb:
+
+as a normal user.
