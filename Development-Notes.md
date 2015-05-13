@@ -111,6 +111,6 @@ gpsbabel must be compiled from source under linux. Per installation instructions
 
 http://www.gpsbabel.org/htmldoc-development/Source.html
 
-    sudo apt-get install libqt4-core libqt4-dev
+    sudo apt-get install libqt4-core libqt4-dev libusb-dev
     ./configure && make
     sudo cp" gpsbabel /usr/local/bin/
