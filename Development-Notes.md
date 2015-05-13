@@ -102,3 +102,16 @@ method must be called instead.
 Detecting a particular device (APRS receiver, GPS, etc.) should be possible through device binding:
 
 [http://unix.stackexchange.com/questions/66901/how-to-bind-usb-device-under-a-static-name](http://unix.stackexchange.com/questions/66901/how-to-bind-usb-device-under-a-static-name)
+
+#### Hardware Drivers
+### Garmin GPS18XUSB
+The gpsbabel program is able to post real-time data output in various formats from this unit from the command line. The driver spawns a tty connected to the gpsbabel process in order to intercept its output data, parse it and post it to the server.
+
+gpsbabel must be compiled from source under linux. Per installation instructions at
+
+http://www.gpsbabel.org/htmldoc-development/Source.html
+
+sudo apt-get install libqt4-core libqt4-dev
+./configure && make
+
+"sudo cp" it to a location in the path (/usr/local/bin works):
