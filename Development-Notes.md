@@ -134,3 +134,20 @@ You could probably restart things from the command line, but just re-boot and th
     gpsbabel -T -i garmin,get_posn -f usb:
 
 as a normal user.
+
+#### Deployment
+Prior to running in production mode, assets must be pre-compiled. This process copies and renames items from app/assets to public/assets. This includes the entire map tiles cache which was made part of the rails assets to avoid having to figure out the cross-platform blocking by rails. This makes the pre-compiling very time consuming and doubles the space required by the cache.
+
+The map tile cache is kept in the 'app/assets/images/map.tiles' directory. Further, to avoid rails having to keep track of the thousands of directories in the cache, 'app/assets/image/map.tiles' was made a soft link to another location.
+
+So, until cross-platform blocking can be overcome and a separate local tile server deployed, a lengthy pre-compile process must be tolerated to use production mode.
+
+Pre-compiling is accomplished with:
+
+`RAILS_ENV=production bundle exec rake assets:precompile`
+
+If the 'thin' server is to be used, the 'serve_static_assets' flag must be set as well:
+
+`config.serve_static_assets = true`
+
+If Apache is used, the flag must be re-set to 'false'
