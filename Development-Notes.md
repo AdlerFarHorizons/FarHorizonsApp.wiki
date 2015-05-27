@@ -146,8 +146,8 @@ Pre-compiling is accomplished with:
 
 `RAILS_ENV=production bundle exec rake assets:precompile`
 
-If the 'thin' server is to be used, the 'serve_static_assets' flag must be set as well:
+If the 'thin' server is to be used, the 'serve_static_assets' flag in 'config/production.rb' must be set as well:
 
 `config.serve_static_assets = true`
 
-If Apache is used, the flag must be re-set to 'false'
+If Apache is used, this is automatic and the flag must remain 'false'.
