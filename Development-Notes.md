@@ -135,7 +135,7 @@ You could probably restart things from the command line, but just re-boot and th
 
 as a normal user.
 
-#### Deployment
+### Deployment
 Prior to running in production mode, assets must be pre-compiled. This process copies and renames items from app/assets to public/assets. This includes the entire map tiles cache which was made part of the rails assets to avoid having to figure out the cross-platform blocking by rails. This makes the pre-compiling very time consuming and doubles the space required by the cache.
 
 The map tile cache is kept in the 'app/assets/images/map.tiles' directory. Further, to avoid rails having to keep track of the thousands of directories in the cache, 'app/assets/image/map.tiles' was made a soft link to another location.
